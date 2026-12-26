@@ -149,7 +149,7 @@ func getProfileData() CompanyProfile {
 		Tagline:        "Product dan Custom: Fashion & Craft",
 		Established:    "Februari 2018",
 		StoryHighlight: "Diambil dari nama ananda Refina Chairunnisa (lahir Januari 2007), dengan doa agar namanya melalangbuana dan dikenal banyak orang melalui karya fashion & craft yang tulus.",
-		WorkshopImage:  "/images/img_02.jpg",
+		WorkshopImage:  "/images/workshop_hero.jpg",
 		About: []string{
 			"Refina Collection adalah brand yang bergerak di bidang Fashion dan Craft, berdiri sejak Februari 2018 dengan merintis dari nol melalui jaringan teman, grup WhatsApp, serta media sosial Facebook dan Instagram.",
 			"Nama brand diambil dari nama anak kami tercinta, Refina Chairunnisa, yang lahir pada Januari 2007. Ananda Refina dianugerahi sebagai anak berkebutuhan khusus (Cerebral Palsy). Walaupun tidak bisa kemana-mana dan memerlukan pendampingan, kami berharap namanya dapat terus melalangbuana dan dikenal banyak orang.",
@@ -206,6 +206,26 @@ func getProfileData() CompanyProfile {
 
 func getProductsData() []ProductItem {
 	return []ProductItem{
+		{
+			ID:          "sarimbit-tenun-batik-eksklusif",
+			Name:        "Sarimbit & Couple Tenun – Batik Eksklusif",
+			Category:    "fashion",
+			Tag:         "Koleksi Terbaru • Trunk Show",
+			Description: "Setelan couple pria & wanita memadukan rompi/outer tenun etnik dan batik lurik bernuansa maroon serta hitam-cokelat yang elegan.",
+			Highlights:  []string{"Desain couple pria & wanita", "Kombinasi tenun & batik lurik", "Cocok untuk acara resmi & fashion show"},
+			AccentColor: "#7B2869",
+			ImageURL:    "/images/fashion_tenun_batik_couple.jpg",
+		},
+		{
+			ID:          "batik-depok-navy-lilac",
+			Name:        "Busana Batik Depok Navy & Lilac",
+			Category:    "fashion",
+			Tag:         "Koleksi Terbaru • Batik Depok",
+			Description: "Padupadan dress dan outer Batik Depok bernuansa biru navy dan ungu lilac dengan detail lipit modern yang anggun.",
+			Highlights:  []string{"Motif khas Batik Depok", "Aksen warna navy & lilac", "Custom ukuran & model lengan"},
+			AccentColor: "#334155",
+			ImageURL:    "/images/fashion_batik_navy_purple.jpg",
+		},
 		{
 			ID:          "batik-depok-dobby",
 			Name:        "Baju Batik Depok Kombinasi Dobby",
@@ -331,6 +351,14 @@ func getProductsData() []ProductItem {
 
 func getEventsData() []EventItem {
 	return []EventItem{
+		{
+			ID:          "dekranasda-expo-2025",
+			Title:       "Juara I Trunk Show — Dekranasda Expo 2025",
+			Type:        "Penghargaan • Juara 1 (2025)",
+			Organizer:   "Depok Re-Creative Competition • Dekranasda Kota Depok",
+			Description: "Meraih Juara I Trunk Show Kategori Desainer Lokal Depok dalam rangka Depok Re-Creative Competition pada Dekranasda Expo 2025.",
+			ImageURL:    "/images/event_dekranasda_expo_2025.jpg",
+		},
 		{
 			ID:          "depok-fashion-festival",
 			Title:       "Depok Fashion Festival",

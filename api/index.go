@@ -123,7 +123,7 @@ func getProfileData() CompanyProfile {
 		Tagline:        "Product dan Custom: Fashion & Craft",
 		Established:    "Februari 2018",
 		StoryHighlight: "Diambil dari nama ananda Refina Chairunnisa (lahir Januari 2007), dengan doa agar namanya melalangbuana dan dikenal banyak orang melalui karya fashion & craft yang tulus.",
-		WorkshopImage:  "/images/img_02.jpg",
+		WorkshopImage:  "/images/workshop_hero.jpg",
 		About: []string{
 			"Refina Collection adalah brand yang bergerak di bidang Fashion dan Craft, berdiri sejak Februari 2018 dengan merintis dari nol melalui jaringan teman, grup WhatsApp, serta media sosial Facebook dan Instagram.",
 			"Nama brand diambil dari nama anak kami tercinta, Refina Chairunnisa, yang lahir pada Januari 2007. Ananda Refina dianugerahi sebagai anak berkebutuhan khusus (Cerebral Palsy). Walaupun tidak bisa kemana-mana dan memerlukan pendampingan, kami berharap namanya dapat terus melalangbuana dan dikenal banyak orang.",
@@ -168,6 +168,8 @@ func getProfileData() CompanyProfile {
 
 func getProductsData() []ProductItem {
 	return []ProductItem{
+		{ID: "sarimbit-tenun-batik-eksklusif", Name: "Sarimbit & Couple Tenun – Batik Eksklusif", Category: "fashion", Tag: "Koleksi Terbaru • Trunk Show", Description: "Setelan couple pria & wanita memadukan rompi/outer tenun etnik dan batik lurik bernuansa maroon serta hitam-cokelat yang elegan.", Highlights: []string{"Desain couple pria & wanita", "Kombinasi tenun & batik lurik", "Cocok untuk acara resmi & fashion show"}, AccentColor: "#7B2869", ImageURL: "/images/fashion_tenun_batik_couple.jpg"},
+		{ID: "batik-depok-navy-lilac", Name: "Busana Batik Depok Navy & Lilac", Category: "fashion", Tag: "Koleksi Terbaru • Batik Depok", Description: "Padupadan dress dan outer Batik Depok bernuansa biru navy dan ungu lilac dengan detail lipit modern yang anggun.", Highlights: []string{"Motif khas Batik Depok", "Aksen warna navy & lilac", "Custom ukuran & model lengan"}, AccentColor: "#334155", ImageURL: "/images/fashion_batik_navy_purple.jpg"},
 		{ID: "batik-depok-dobby", Name: "Baju Batik Depok Kombinasi Dobby", Category: "fashion", Tag: "Best Seller • Batik Depok", Description: "Tunik dan dress elegan memadukan motif khas Batik Depok dengan kain Dobby yang bertekstur lembut dan nyaman dipakai sepanjang hari.", Highlights: []string{"Bisa custom ukuran", "Kombinasi Batik Depok & Dobby", "Cocok untuk acara formal & kantor"}, AccentColor: "#A91D22", ImageURL: "/images/img_20.jpg"},
 		{ID: "tunik-gamis-batik-dobby", Name: "Tunik & Gamis Batik Depok", Category: "fashion", Tag: "Koleksi Muslimah", Description: "Gamis dan tunik panjang dengan perpaduan motif Batik Depok dan polos hitam/mustard yang anggun untuk acara resmi maupun harian.", Highlights: []string{"Potongan syar'i & nyaman", "Kombinasi warna elegan", "Jahitan butik rapi"}, AccentColor: "#B45309", ImageURL: "/images/img_23.jpg"},
 		{ID: "outer-batik-dobby", Name: "Outer Batik Depok Kombinasi Dobby", Category: "fashion", Tag: "Signature Outer", Description: "Outerwear modern tanpa lengan dengan potongan rapi dan aksen motif Batik Depok, mudah dipadupadankan untuk tampilan kasual maupun resmi.", Highlights: []string{"Potongan modern & ringan", "Pilihan warna cerah & monokrom", "Tersedia untuk seragam komunitas"}, AccentColor: "#C97B7B", ImageURL: "/images/img_21.jpg"},
@@ -185,6 +187,7 @@ func getProductsData() []ProductItem {
 
 func getEventsData() []EventItem {
 	return []EventItem{
+		{ID: "dekranasda-expo-2025", Title: "Juara I Trunk Show — Dekranasda Expo 2025", Type: "Penghargaan • Juara 1 (2025)", Organizer: "Depok Re-Creative Competition • Dekranasda Kota Depok", Description: "Meraih Juara I Trunk Show Kategori Desainer Lokal Depok dalam rangka Depok Re-Creative Competition pada Dekranasda Expo 2025.", ImageURL: "/images/event_dekranasda_expo_2025.jpg"},
 		{ID: "depok-fashion-festival", Title: "Depok Fashion Festival", Type: "Fashion Show", Organizer: "Dinas Perdagangan dan Perindustrian & Dekranasda Kota Depok", Description: "Berpartisipasi menampilkan karya busana Batik Depok dan padupadan craft khas Refina Collection di panggung fashion festival tingkat kota.", ImageURL: "/images/img_09.jpg"},
 		{ID: "pesona-batik-depok", Title: "Pesona Batik Depok", Type: "Fashion Show & Showcase", Organizer: "Komunitas & Pelaku Batik Kota Depok", Description: "Memperkenalkan koleksi tunik, outer, dan busana muslimah berbasis Batik Depok kombinasi Dobby kepada masyarakat luas.", ImageURL: "/images/img_07.jpg"},
 		{ID: "dekranasda-silaturahmi", Title: "Silaturahmi & Kurasi Pelaku Fashion Depok", Type: "Komunitas & Workshop", Organizer: "Dekranasda Kota Depok", Description: "Aktif membangun jejaring sesama pelaku fashion dan mempresentasikan sketsa desain serta prototipe produk craft.", ImageURL: "/images/img_08.jpg"},

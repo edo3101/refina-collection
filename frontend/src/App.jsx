@@ -8,6 +8,8 @@ import {
   Scissors,
   Send,
   Sparkles,
+  X,
+  ZoomIn,
 } from 'lucide-react'
 import { ProductIllustration, TulipMark } from './components/AtelierArtwork'
 
@@ -26,6 +28,16 @@ export default function App() {
   const [events, setEvents] = useState([])
   const [activeCategory, setActiveCategory] = useState('all')
   const [loading, setLoading] = useState(true)
+  const [lightbox, setLightbox] = useState(null)
+
+  useEffect(() => {
+    if (!lightbox) return
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setLightbox(null)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [lightbox])
 
   const [form, setForm] = useState({
     name: '',
@@ -266,7 +278,7 @@ export default function App() {
 
             <aside className="atelier-card">
               <img
-                src={profile?.workshop_image || '/images/img_02.jpg'}
+                src={profile?.workshop_image || '/images/workshop_hero.jpg'}
                 alt="Proses menjahit di workshop Refina Collection"
                 className="atelier-workshop-img"
               />
@@ -477,13 +489,29 @@ export default function App() {
                   <article key={item.id} className="product-card">
                     <div>
                       {item.image_url ? (
-                        <div className="product-img-wrap">
+                        <div
+                          className="product-img-wrap"
+                          style={{ position: 'relative', cursor: 'pointer' }}
+                          onClick={() =>
+                            setLightbox({
+                              src: item.image_url,
+                              badge: item.tag,
+                              title: item.name,
+                              description: item.description,
+                              highlights: item.highlights,
+                            })
+                          }
+                        >
                           <img
                             src={item.image_url}
                             alt={item.name}
                             className="product-img"
                             loading="lazy"
                           />
+                          <span className="zoom-hint">
+                            <ZoomIn size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+                            Perbesar
+                          </span>
                         </div>
                       ) : (
                         <ProductIllustration
@@ -549,12 +577,29 @@ export default function App() {
               {events.map((evt) => (
                 <article key={evt.id} className="event-card">
                   {evt.image_url && (
-                    <img
-                      src={evt.image_url}
-                      alt={evt.title}
-                      className="event-img"
-                      loading="lazy"
-                    />
+                    <div
+                      className="event-img-wrap"
+                      onClick={() =>
+                        setLightbox({
+                          src: evt.image_url,
+                          badge: evt.type,
+                          title: evt.title,
+                          subtitle: evt.organizer,
+                          description: evt.description,
+                        })
+                      }
+                    >
+                      <img
+                        src={evt.image_url}
+                        alt={evt.title}
+                        className="event-img"
+                        loading="lazy"
+                      />
+                      <span className="zoom-hint">
+                        <ZoomIn size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+                        Klik untuk detail
+                      </span>
+                    </div>
                   )}
                   <div className="event-type">{evt.type}</div>
                   <h3>{evt.title}</h3>
@@ -571,17 +616,39 @@ export default function App() {
               </h3>
               <div className="gallery-grid">
                 {[
-                  { src: '/images/img_10.jpg', caption: 'Silaturahmi Komunitas Fesyen Depok' },
-                  { src: '/images/img_11.jpg', caption: 'Workshop & Foto Bersama Anggota' },
-                  { src: '/images/img_14.jpg', caption: 'Bazaar Outdoor Busana & Outer Batik' },
-                  { src: '/images/img_16.jpg', caption: 'Booth Pameran Baju & Koko Custom' },
-                  { src: '/images/img_13.jpg', caption: 'Display Rak Tas & Totebag Craft' },
-                  { src: '/images/img_15.jpg', caption: 'Ibu Mardia di Booth Display Craft' },
-                  { src: '/images/img_17.jpg', caption: 'Produk Display Bazaar & Event' },
-                  { src: '/images/img_18.jpg', caption: 'Koleksi Seragam & Busana Komunitas' },
+                  { src: '/images/trophy_juara1_2025.jpg', caption: 'Piala Juara I Trunk Show Desainer Lokal Depok 2025', detail: 'Penghargaan Juara I Trunk Show Kategori Desainer Lokal Depok dalam rangka Depok Re-Creative Competition — Dekranasda Expo 2025.' },
+                  { src: '/images/award_juara1_2025.jpg', caption: 'Penghargaan Juara 1 Dekranasda Expo 2025', detail: 'Piagam penghargaan Juara 1 senilai Rp 3.000.000,- pada ajang Trunk Show Kategori Desainer Lokal Depok, Dekranasda Expo 2025.' },
+                  { src: '/images/showcase_mardia_models.jpg', caption: 'Ibu Mardia bersama Model Koleksi Tenun & Batik', detail: 'Ibu Mardiatina (Mardia) bersama empat model memperagakan koleksi sarimbit tenun etnik dan batik lurik custom.' },
+                  { src: '/images/showcase_mardia_duo.jpg', caption: 'Ibu Mardia bersama Model Busana Tenun & Lurik', detail: 'Ibu Mardia bersama dua model busana muslimah outer tenun merah-hitam dan batik lurik cokelat.' },
+                  { src: '/images/img_10.jpg', caption: 'Silaturahmi Komunitas Fesyen Depok', detail: 'Kegiatan silaturahmi dan showcase bersama Komunitas Fesyen Kota Depok.' },
+                  { src: '/images/img_11.jpg', caption: 'Workshop & Foto Bersama Anggota', detail: 'Aktivitas workshop, diskusi desain, dan kebersamaan pelaku fashion lokal Depok.' },
+                  { src: '/images/img_14.jpg', caption: 'Bazaar Outdoor Busana & Outer Batik', detail: 'Display produk fashion & craft Refina Collection di tenda bazaar outdoor.' },
+                  { src: '/images/img_16.jpg', caption: 'Booth Pameran Baju & Koko Custom', detail: 'Ibu Mardia di booth pameran menampilkan koleksi baju koko, gamis, dan batik.' },
+                  { src: '/images/img_13.jpg', caption: 'Display Rak Tas & Totebag Craft', detail: 'Koleksi totebag batik, kanvas, dan tas selempang buatan Refina Collection.' },
+                  { src: '/images/img_15.jpg', caption: 'Ibu Mardia di Booth Display Craft', detail: 'Menjaga booth pameran produk craft tas dan pouch homemade.' },
+                  { src: '/images/img_17.jpg', caption: 'Produk Display Bazaar & Event', detail: 'Penataan produk kemeja batik dan tas serasi pada meja display bazaar.' },
+                  { src: '/images/img_18.jpg', caption: 'Koleksi Seragam & Busana Komunitas', detail: 'Pesanan seragam komunitas bermotif floral navy-putih hasil jahitan Refina Collection.' },
                 ].map((photo, idx) => (
-                  <figure key={idx} className="gallery-item" style={{ margin: 0 }}>
-                    <img src={photo.src} alt={photo.caption} loading="lazy" />
+                  <figure
+                    key={idx}
+                    className="gallery-item"
+                    style={{ margin: 0 }}
+                    onClick={() =>
+                      setLightbox({
+                        src: photo.src,
+                        badge: 'Dokumentasi Refina Collection',
+                        title: photo.caption,
+                        description: photo.detail,
+                      })
+                    }
+                  >
+                    <div style={{ position: 'relative' }}>
+                      <img src={photo.src} alt={photo.caption} loading="lazy" />
+                      <span className="zoom-hint">
+                        <ZoomIn size={12} style={{ verticalAlign: '-2px', marginRight: 4 }} />
+                        Perbesar
+                      </span>
+                    </div>
                     <figcaption className="gallery-caption">{photo.caption}</figcaption>
                   </figure>
                 ))}
@@ -842,6 +909,60 @@ export default function App() {
           081381157470 • IG: @refinacollection_bymardia
         </div>
       </footer>
+
+      {/* Lightbox Modal */}
+      {lightbox && (
+        <div
+          className="lightbox-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setLightbox(null)}
+        >
+          <div className="lightbox-modal" onClick={(e) => e.stopPropagation()}>
+            <button
+              type="button"
+              className="lightbox-close"
+              aria-label="Tutup pratinjau"
+              onClick={() => setLightbox(null)}
+            >
+              <X size={20} />
+            </button>
+            <div className="lightbox-img-box">
+              <img src={lightbox.src} alt={lightbox.title} />
+            </div>
+            <div className="lightbox-body">
+              {lightbox.badge && (
+                <div className="event-type" style={{ marginBottom: 4 }}>
+                  {lightbox.badge}
+                </div>
+              )}
+              <h3 style={{ fontSize: '1.7rem', margin: '0 0 0.35rem' }}>
+                {lightbox.title}
+              </h3>
+              {lightbox.subtitle && (
+                <div className="event-org" style={{ marginBottom: '0.6rem' }}>
+                  {lightbox.subtitle}
+                </div>
+              )}
+              {lightbox.description && (
+                <p style={{ color: 'var(--muted)', margin: 0 }}>
+                  {lightbox.description}
+                </p>
+              )}
+              {lightbox.highlights && lightbox.highlights.length > 0 && (
+                <ul className="product-highlights" style={{ marginTop: '0.9rem', marginBottom: 0 }}>
+                  {lightbox.highlights.map((hl, i) => (
+                    <li key={i}>
+                      <CheckCircle2 size={14} color="#128c7e" />
+                      <span>{hl}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Floating Quick Contact */}
       <div className="floating-dock" aria-label="Kontak cepat">
