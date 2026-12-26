@@ -653,7 +653,7 @@ export default function App() {
                 <a
                   href={
                     profile?.contact?.instagram_url ||
-                    'https://www.instagram.com/refina__collection/'
+                    'https://www.instagram.com/refinacollection_bymardia?gwpx=cjl4MW8zN3ZqYWhq'
                   }
                   target="_blank"
                   rel="noreferrer"
@@ -665,7 +665,7 @@ export default function App() {
                   <div>
                     <strong>Instagram</strong>
                     <div style={{ color: 'var(--muted)', fontSize: '0.9rem' }}>
-                      {profile?.contact?.instagram_handle || '@refina__collection'}
+                      {profile?.contact?.instagram_handle || '@refinacollection_bymardia'}
                     </div>
                   </div>
                 </a>
@@ -839,7 +839,7 @@ export default function App() {
         <div className="container">
           <strong>Refina Collection</strong> — Product dan Custom: Fashion &amp;
           Craft • Jl. Raya Keadilan No. 96, Pancoran Mas, Depok • WhatsApp:{' '}
-          081381157470 • IG: @refina__collection
+          081381157470 • IG: @refinacollection_bymardia
         </div>
       </footer>
 
