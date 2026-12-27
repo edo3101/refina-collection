@@ -4,6 +4,7 @@ import {
   Instagram,
   Mail,
   MapPin,
+  Menu,
   MessageCircle,
   Scissors,
   Send,
@@ -29,6 +30,7 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState('all')
   const [loading, setLoading] = useState(true)
   const [lightbox, setLightbox] = useState(null)
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     if (!lightbox) return
@@ -198,7 +200,7 @@ export default function App() {
               href={gmailUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-gmail"
+              className="btn btn-gmail nav-btn-compact"
             >
               <Mail size={16} />
               <span>Gmail</span>
@@ -207,13 +209,33 @@ export default function App() {
               href={waUrl}
               target="_blank"
               rel="noreferrer"
-              className="btn btn-wa"
+              className="btn btn-wa nav-btn-compact"
             >
               <MessageCircle size={16} />
               <span>Chat WA</span>
             </a>
+            <button
+              type="button"
+              className="mobile-menu-btn"
+              aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+              aria-expanded={mobileMenuOpen}
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+            >
+              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
         </div>
+
+        {mobileMenuOpen && (
+          <nav className="mobile-nav-drawer" aria-label="Navigasi mobile">
+            <a href="#tentang" onClick={() => setMobileMenuOpen(false)}>Tentang</a>
+            <a href="#visi-misi" onClick={() => setMobileMenuOpen(false)}>Visi &amp; Misi</a>
+            <a href="#keunggulan" onClick={() => setMobileMenuOpen(false)}>Keunggulan</a>
+            <a href="#katalog" onClick={() => setMobileMenuOpen(false)}>Katalog</a>
+            <a href="#kegiatan" onClick={() => setMobileMenuOpen(false)}>Kegiatan</a>
+            <a href="#kontak" onClick={() => setMobileMenuOpen(false)}>Kontak</a>
+          </nav>
+        )}
       </header>
 
       {/* Hero */}
